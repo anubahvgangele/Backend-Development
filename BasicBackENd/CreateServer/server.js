@@ -9,11 +9,8 @@
 const express = require('express');
 const app = express();
 
-//used to parser req.body in express --> PUT or POST
-const bodyParser = require('body-parser');
 
-//Specifically parse JSON data and it to the request.body object
-app.use(bodyParser.json());
+
 
 
 

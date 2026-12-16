@@ -1,5 +1,6 @@
 const Post = require('../model/postModel');
 
+
 exports.createPost = async(req,res) => {
     try{
         const {title,body} = req.body;

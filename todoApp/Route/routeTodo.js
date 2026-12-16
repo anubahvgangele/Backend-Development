@@ -12,7 +12,6 @@ const {deleteById} = require('../controller/deleteTodo');
 
 //define API route 
 router.post("/createTodo",createTodo);
-router.get("/getTodo",getTodo);
 router.get("/getTodo/:id",getTodoById);
 router.put("/updateTodo/:id",updateTodo);
 router.delete("/deleteTodo/:id",deleteById);
