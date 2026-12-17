@@ -1,5 +1,7 @@
 const express = require("express");
 const app = express();
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 require("dotenv").config();
 const PORT = process.env.PORT || 5000;
@@ -15,5 +17,5 @@ const user = require("./route/user");
 app.use("/api/v1",user);
 
 app.listen(PORT,() =>{
-    res.send("<h1>Port started</h1>")
+    console.log("<h1>Port started</h1>")
 })
