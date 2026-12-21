@@ -18,7 +18,8 @@ exports.signup = async (req,res) =>{
         
         }
         const passwordBcrypt = await bcrypt.hash(password,10);
-        const user = await User.create({name,password:passwordBcrypt,email,roles})
+        const user = await User.create({name,password:passwordBcrypt,email,roles});
+        
 
         res.status(200).json({
             success:true,
@@ -55,6 +56,7 @@ exports.login = async (req, res) => {
 
         // Step 3: Find user in database using email
         const user = await User.findOne({ email });
+        
 
         // If user does not exist, return error response
         if (!user) {
@@ -63,6 +65,7 @@ exports.login = async (req, res) => {
                 message: "User does not exist"
             });
         }
+        
 
         // Step 4: Compare entered password with hashed password
         // bcrypt.compare() returns true or false
@@ -73,6 +76,7 @@ exports.login = async (req, res) => {
 
         // If password does not match, return error
         if (!isPasswordCorrect) {
+            
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password"

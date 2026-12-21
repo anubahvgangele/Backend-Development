@@ -1,0 +1,6 @@
+//topic 1 -> we need a node js project with 2 properties = Authentication and Authorization for users jwt and bcrypt 
+// password encryption.
+
+//topic 2 -> protected route for student and admin with jwt authentication and role
+//topic 3 -> database connection with mongoose db.
+//topic 4 -> express Json and cookie parser.
