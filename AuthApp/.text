@@ -4,3 +4,4 @@
 //topic 2 -> protected route for student and admin with jwt authentication and role
 //topic 3 -> database connection with mongoose db.
 //topic 4 -> express Json and cookie parser.
+//topic5 -> cookies hijacking and token hijacking.

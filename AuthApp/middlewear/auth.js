@@ -4,7 +4,8 @@ require("dotenv").config();
 exports.auth = (req, res, next) => {
     try {
         // Step 1: Get token from request body
-        const token = req.body.token;
+        const token = req.cookies?.token || req.body?.token || req.header("Authorization")?.replace("Bearer","");
+        
 
         // Step 2: Check if token exists
         if (!token) {

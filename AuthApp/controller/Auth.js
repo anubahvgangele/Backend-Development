@@ -17,6 +17,8 @@ exports.signup = async (req,res) =>{
 
         
         }
+       
+
         const passwordBcrypt = await bcrypt.hash(password,10);
         const user = await User.create({name,password:passwordBcrypt,email,roles});
         
@@ -82,7 +84,7 @@ exports.login = async (req, res) => {
                 message: "Invalid email or password"
             });
         }
-
+      
         // Step 5: Create payload for JWT token
         // Payload contains user information
         const payload = {
@@ -103,8 +105,10 @@ exports.login = async (req, res) => {
 
         // Step 7: Remove password from user object
         // We don't want to send the user's password in response
-        user.password = undefined;
-
+        const userObject = user.toObject();
+        userObject.password = undefined;
+        userObject.token = token;
+       
         // Step 8: Configure cookie options
         const options = {
             expires: new Date(
@@ -116,12 +120,13 @@ exports.login = async (req, res) => {
 
         // Step 9: Store JWT token inside browser cookie
         // Send success response along with token and user details
+        
         return res.cookie("AnubhavCookies", token, options)
             .status(200)
             .json({
                 success: true,
                 token,
-                user,
+                userObject,
                 message: "Login successful"
             });
 

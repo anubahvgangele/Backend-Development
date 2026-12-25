@@ -8,12 +8,6 @@
 //server initiate
 const express = require('express');
 const app = express();
-
-
-
-
-
-
 // GET request
 app.get('/', (req, res) => {
     res.send("hello jee, kaise ho");
